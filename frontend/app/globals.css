@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root[data-theme="dark"] {
+  --bg-base: #0e0e10;
+  --bg-surface: #161619;
+  --bg-elevated: #1c1c21;
+  --border-subtle: #1e1e24;
+  --border-default: #28282f;
+  --text-primary: #e8e8ec;
+  --text-secondary: #72728a;
+  --text-muted: #42424e;
+  --accent: #9b8fe4;
+  --accent-glow: rgba(155, 143, 228, 0.12);
+  --success: #4ade80;
+  --warning: #f59e0b;
+  --danger: #f87171;
+}
+
+:root[data-theme="light"] {
+  --bg-base: #e9e9ec;
+  --bg-surface: #f4f4f6;
+  --bg-elevated: #eaeaed;
+  --border-subtle: #d8d8dc;
+  --border-default: #ccccce;
+  --text-primary: #111114;
+  --text-secondary: #52525c;
+  --text-muted: #8888a0;
+  --accent: #8b7fd4;
+  --accent-glow: rgba(139, 127, 212, 0.1);
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  background-image: radial-gradient(
+    circle at 20% 20%,
+    rgba(155, 143, 228, 0.06) 0,
+    transparent 45%
+  );
+}
+
+.btn-primary {
+  @apply rounded-lg px-4 py-2 font-medium transition;
+  background: var(--accent);
+  color: var(--bg-base);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+}
+
+.input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  color: var(--text-primary);
+  outline: none;
+}
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-glow);
+}
+
+.btn-secondary {
+  @apply rounded-lg border border-[var(--border-default)] px-4 py-2 text-sm font-medium transition;
+  color: var(--text-primary);
+  background: transparent;
+}
+.btn-secondary:hover {
+  background: var(--bg-elevated);
+}
+
+.table-wrap {
+  @apply w-full overflow-x-auto rounded-xl border border-[var(--border-default)];
+}
+.table-wrap table {
+  @apply w-full text-left text-sm;
+}
+.table-wrap th {
+  @apply border-b border-[var(--border-default)] bg-[var(--bg-elevated)] px-3 py-2 text-xs font-medium uppercase tracking-wide text-[var(--text-secondary)];
+}
+.table-wrap td {
+  @apply border-b px-3 py-2.5 text-[var(--text-primary)];
+  border-color: color-mix(in srgb, var(--border-default) 55%, transparent);
+}
